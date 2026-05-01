@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculator - Calculate Now</title>
+<link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="calculator-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">← CGPA Calculator</a>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="calc-header">
+                <h1>Calculate Your CGPA</h1>
+                <p>Select your university and enter course details</p>
+            </div>
+
+            <form id="cgpaForm" class="calc-form">
+                <div class="form-group">
+                    <label>University</label>
+                    <select id="university" required>
+                        <option value="">Select University</option>
+                        <option value="penn">Pennsylvania State University</option>
+                        <option value="calpoly">California Polytechnic State University</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Previous CGPA (Optional)</label>
+                    <input type="number" id="prevCgpa" step="0.01" min="0" max="4.0" placeholder="e.g. 3.25">
+                </div>
+
+                <div class="form-group">
+                    <label>Previous Credits (Optional)</label>
+                    <input type="number" id="prevCredits" min="0" placeholder="e.g. 30">
+                </div>
+
+                <div id="courses-section">
+                    <h3>Current Semester Courses</h3>
+                    <div id="courses-list">
+                        <!-- Dynamic courses added here -->
+                    </div>
+                    <button type="button" id="addCourse" class="add-btn">+ Add Course</button>
+                </div>
+
+                <button type="submit" class="cta-button large">Calculate CGPA</button>
+            </form>
+
+            <!-- Results Modal -->
+            <div id="resultsModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Your CGPA Results</h2>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <label>Total Credits</label>
+                            <span id="totalCredits">-</span>
+                        </div>
+                        <div class="result-item">
+                            <label>Total Quality Points</label>
+                            <span id="totalQp">-</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <label>Semester CGPA</label>
+                            <span id="semCgpa">-</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <label>Cumulative CGPA</label>
+                            <span id="cumCgpa">-</span>
+                        </div>
+                    </div>
+                    <button id="newCalc" class="cta-button">New Calculation</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

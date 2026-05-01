@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-University CGPA Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculator.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Multi-University CGPA Calculator</h1>
+    </header>
+
+    <main>
+        <section id="university-selection">
+            <h2>Select Your University</h2>
+            <select id="university-dropdown">
+                <option value="">-- Select University --</option>
+                <option value="penn-state">Pennsylvania State University</option>
+                <option value="cal-poly">California Polytechnic State University</option>
+                <option value="toronto">University of Toronto</option>
+                <option value="oxford">University of Oxford</option>
+                <option value="melbourne">University of Melbourne</option>
+                <option value="punjab">University of the Punjab</option>
+                <option value="nust">National University of Sciences and Technology</option>
+                <option value="lums">Lahore University of Management Sciences</option>
+            </select>
+        </section>
+
+        <section id="course-input">
+            <h2>Enter Your Courses</h2>
+            <div id="courses-container">
+                <div class="course">
+                    <input type="text" placeholder="Course Name" class="course-name">
+                    <input type="number" placeholder="Credit Hours" class="credit-hours" min="0" step="0.5">
+                    <select class="grade-dropdown">
+                        <option value="">-- Select Grade --</option>
+                        <option value="4.0">A</option>
+                        <option value="3.7">A-</option>
+                        <option value="3.3">B+</option>
+                        <option value="3.0">B</option>
+                        <option value="2.7">B-</option>
+                        <option value="2.3">C+</option>
+                        <option value="2.0">C</option>
+                        <option value="1.7">C-</option>
+                        <option value="1.0">D</option>
+                        <option value="0.0">F</option>
+                    </select>
+                </div>
+            </div>
+            <button id="add-course">Add Course</button>
+        </section>
+
+        <section id="previous-cgpa">
+            <h2>Previous CGPA (Optional)</h2>
+            <input type="number" placeholder="Previous CGPA" id="previous-cgpa" min="0" max="4" step="0.01">
+            <input type="number" placeholder="Completed Credits" id="completed-credits" min="0" step="1">
+        </section>
+
+        <section id="calculate">
+            <button id="calculate-cgpa">Calculate CGPA</button>
+        </section>
+
+        <section id="results">
+            <h2>Results</h2>
+            <p>Total Credits: <span id="total-credits">0</span></p>
+            <p>Total Quality Points: <span id="total-quality-points">0</span></p>
+            <p>Semester GPA: <span id="semester-gpa">0.00</span></p>
+            <p>Cumulative CGPA: <span id="cumulative-cgpa">0.00</span></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Multi-University CGPA Calculator</p>
+    </footer>
+</body>
+</html>
